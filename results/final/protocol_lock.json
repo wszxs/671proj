@@ -1,0 +1,206 @@
+{
+  "locked_at": "2026-12-07T01:46:29.632559+00:00",
+  "rules": {
+    "primary": "GBDT_SFT highest score vs training direction rank; same GBDT_SFT within direction",
+    "rows": "tab 1, known direction, nonconflicting, valid long_view; ordinary for main analysis",
+    "eligible": "all candidates standard, known, valid, nonconflicting, >=2 directions; zero-hit groups retained",
+    "ties": "lowest video_id; tied training rates in continue,return,explore order",
+    "exposure_model": "lowest primary validation Brier; alphabetical ties",
+    "precision": "paired 95% user bootstrap interval half-width <=0.03; at least 30 users per direction combination",
+    "bootstrap": "2000 paired user draws, group-weighted percentile interval; seed 671",
+    "feedback": "primary excludes last group and requires total prior group playback to fit elapsed time",
+    "sensitivities": {
+      "primary": [
+        30,
+        5,
+        true
+      ],
+      "gap15": [
+        15,
+        5,
+        true
+      ],
+      "gap60": [
+        60,
+        5,
+        true
+      ],
+      "window3": [
+        30,
+        3,
+        true
+      ],
+      "window10": [
+        30,
+        10,
+        true
+      ],
+      "immediate": [
+        30,
+        5,
+        false
+      ]
+    },
+    "splits": [
+      "20220408-20220426",
+      "20220427-20220501",
+      "20220502-20220508"
+    ]
+  },
+  "protocols": {
+    "primary": {
+      "rank": [
+        "continue",
+        "explore",
+        "return"
+      ],
+      "rates": {
+        "continue": 0.3252631085703575,
+        "return": 0.28985927021686214,
+        "explore": 0.30302065422743
+      },
+      "prevalence": 0.2989545020767815,
+      "train_n": 3440179,
+      "best_brier": "GBDT_SFT",
+      "precision_pass": true,
+      "validation_groups": 120183,
+      "validation_half_width": 0.0044557954587831836,
+      "models": {
+        "GBDT_S.joblib": "2827850c93960faac1632ae4a79dc8ed6abae069fcd6e0616135ab110e302178",
+        "GBDT_SF.joblib": "bb67ddb79fbf3d32c3f729255b2f18c9c8d1db70f1d5a409610816da0f4867f4",
+        "GBDT_SFT.joblib": "65f1d4690b5d52b4e7531268663d028a739858b014d8fa81caa2b4d8cdf7889c",
+        "GBDT_ST.joblib": "25efaadebefa2684f6defbb925f0ded8634595ef3dd5ade016dce0214d15072b",
+        "LR_S.joblib": "ab3b3e3bf1540680894e5e7b42e551b4067bdfaa36b4f73c2ef3ef0071038c3e",
+        "LR_SF.joblib": "b6e983b34a27f0aa9b6c1913775f00d05991796f10b5ab3f63efa868b6aff414",
+        "LR_SFT.joblib": "5a80747c8e6c1f924be77fd7e2780e894bd0d8c0c12242539c5ea87127afcc2d",
+        "LR_ST.joblib": "f34e948d786d90a3a377888feccbeb8aea16d2788b2de479a5233c8914a5f767"
+      }
+    },
+    "gap15": {
+      "rank": [
+        "continue",
+        "explore",
+        "return"
+      ],
+      "rates": {
+        "continue": 0.32099162476481363,
+        "return": 0.285343612337125,
+        "explore": 0.30029557431299597
+      },
+      "prevalence": 0.2950387130699947,
+      "train_n": 3348869,
+      "best_brier": "GBDT_SFT",
+      "precision_pass": true,
+      "validation_groups": 117080,
+      "validation_half_width": 0.0044014644343450746,
+      "models": {
+        "GBDT_S.joblib": "b4b63ebe85d9dc607dd74880b2e0e980bb948e0cb1ac488751a4b18274327279",
+        "GBDT_SF.joblib": "3cf635e55caed9bcbb4496808bc6d3bf863b4c8e789807fea6e4e806704be274",
+        "GBDT_SFT.joblib": "b7990070fa8cc1d8642244905bdfb1f6dc0c2dc22e38c1767ff29a056c00067e",
+        "GBDT_ST.joblib": "53f019c94500b65bd134d08bef5db4f19111eae4c855263a9cd044370dfc8c40"
+      }
+    },
+    "gap60": {
+      "rank": [
+        "continue",
+        "explore",
+        "return"
+      ],
+      "rates": {
+        "continue": 0.3285135991041022,
+        "return": 0.293329702271012,
+        "explore": 0.3043833197097975
+      },
+      "prevalence": 0.30175815503332165,
+      "train_n": 3512432,
+      "best_brier": "GBDT_SFT",
+      "precision_pass": true,
+      "validation_groups": 122429,
+      "validation_half_width": 0.004478339214953199,
+      "models": {
+        "GBDT_S.joblib": "386871e1a60b2776230e6c3548caf2c4e8c0c6ff2ba3e01c8310b80f718c2617",
+        "GBDT_SF.joblib": "776711e2b493ac1e238d83d1bbd8871faca22f14d752f55a97536674bd1ce57b",
+        "GBDT_SFT.joblib": "0493387c8efcf2462b0b0cebec2b6accaae4a478ca9f8432acb0e0e78a3f1657",
+        "GBDT_ST.joblib": "5b706d4fa21473190b1211dadb26bdf79fd89510f57ba66c1f683d3c345fb0e3"
+      }
+    },
+    "window3": {
+      "rank": [
+        "continue",
+        "explore",
+        "return"
+      ],
+      "rates": {
+        "continue": 0.3252631085703575,
+        "return": 0.29386386020901933,
+        "explore": 0.2945356880968999
+      },
+      "prevalence": 0.2989545020767815,
+      "train_n": 3440179,
+      "best_brier": "GBDT_SFT",
+      "precision_pass": true,
+      "validation_groups": 124163,
+      "validation_half_width": 0.004274946087079345,
+      "models": {
+        "GBDT_S.joblib": "2827850c93960faac1632ae4a79dc8ed6abae069fcd6e0616135ab110e302178",
+        "GBDT_SF.joblib": "3ec5e60f26261fad0ec17503a3c0fabe25271cd05979eca074b7eaf2610a6e08",
+        "GBDT_SFT.joblib": "8e2d543d917c3a2e2ed59b2df727a51a270754481e6c3ad0a4052159e9e4412c",
+        "GBDT_ST.joblib": "8d42da5bce4a4775b7ec16f744a9e5fee2227ed4f7119003a542a311f692217f"
+      }
+    },
+    "window10": {
+      "rank": [
+        "continue",
+        "explore",
+        "return"
+      ],
+      "rates": {
+        "continue": 0.3252631085703575,
+        "return": 0.28599571959026276,
+        "explore": 0.3152150795574263
+      },
+      "prevalence": 0.2989545020767815,
+      "train_n": 3440179,
+      "best_brier": "GBDT_SFT",
+      "precision_pass": true,
+      "validation_groups": 115257,
+      "validation_half_width": 0.004585788588275859,
+      "models": {
+        "GBDT_S.joblib": "2827850c93960faac1632ae4a79dc8ed6abae069fcd6e0616135ab110e302178",
+        "GBDT_SF.joblib": "22077c041ef0b954b06c2d6763538485409de83b7f69839f3bb04c26b791ae07",
+        "GBDT_SFT.joblib": "2e250b223727bf1e1ccac6895f4fabbefa98e94bc6e442b9aa1cbc98bbd3a548",
+        "GBDT_ST.joblib": "99fb40401b323acbf0bcc0ee1a1072d5a5804da7b161174253996b6b9a45730f"
+      }
+    },
+    "immediate": {
+      "rank": [
+        "continue",
+        "explore",
+        "return"
+      ],
+      "rates": {
+        "continue": 0.3252631085703575,
+        "return": 0.28985927021686214,
+        "explore": 0.30302065422743
+      },
+      "prevalence": 0.2989545020767815,
+      "train_n": 3440179,
+      "best_brier": "GBDT_SF",
+      "precision_pass": true,
+      "validation_groups": 120183,
+      "validation_half_width": 0.004456654250362693,
+      "models": {
+        "GBDT_S.joblib": "2827850c93960faac1632ae4a79dc8ed6abae069fcd6e0616135ab110e302178",
+        "GBDT_SF.joblib": "dfae79d79e76033f35386dddb11ebd8ddc7488fc1e0b3ffbeb7b78cc40f24883",
+        "GBDT_SFT.joblib": "a9288c8e80beede4b917eebfa0e05371cdfb363c4aa8e0c1cf58421341aefe1d",
+        "GBDT_ST.joblib": "25efaadebefa2684f6defbb925f0ded8634595ef3dd5ade016dce0214d15072b"
+      }
+    }
+  },
+  "source_sha256": {
+    "final_experiment.py": "217514065d9aa47a2cf56560576994ac6b32b0e0325e9b3e61d438be4f161b97",
+    "replay_protocols.py": "efc7e58a10b1b8a0515330131451170a78cd65101ad4109c5ff873ce73bd90d1",
+    "model_features.py": "51b1e7f3190001d0e50144adf3c276ba61a89ad1f290d33d37d02b0f18ceb736",
+    "train_ablation.py": "5e78652590fa419db3cc83c53c70cc7514a2371faa1f2244e151f8f78c3ce560"
+  }
+}

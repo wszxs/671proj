@@ -1,0 +1,29 @@
+{
+  "source": "https://zenodo.org/records/10439422",
+  "archive_md5_verified": "6b0b9c8222d67fcd4c676218edca3f1f",
+  "archive_bytes": 1135436720,
+  "source_counts": {
+    "log_standard_4_08_to_4_21_1k.csv": {
+      "all_rows": 5055984,
+      "training_rows": 5055984
+    },
+    "log_standard_4_22_to_5_08_1k.csv": {
+      "all_rows": 6657061,
+      "training_rows": 1830397
+    },
+    "log_random_4_22_to_5_08_1k.csv": {
+      "all_rows": 43028,
+      "training_rows": 7195
+    }
+  },
+  "date_min": 20220408,
+  "date_max": 20220426,
+  "rows": 6893576,
+  "users": 990,
+  "metadata_videos": 4371868,
+  "unmatched_exposures": 0,
+  "missing_tag_exposures": 148521,
+  "sessions": 253128,
+  "ambiguous_rows": 661473,
+  "parquet_bytes": 77351489
+}

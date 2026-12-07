@@ -1,0 +1,104 @@
+{
+  "seed": 671,
+  "tab": 1,
+  "train_rows": 3440179,
+  "validation_rows": 933065,
+  "train_prevalence": 0.2989545020767815,
+  "logistic": {
+    "C": 1.0,
+    "solver": "lbfgs",
+    "max_iter": 500,
+    "tol": 1e-06,
+    "random_state": 671
+  },
+  "boost": {
+    "n_estimators": 100,
+    "learning_rate": 0.075,
+    "num_leaves": 31,
+    "min_child_samples": 300,
+    "n_jobs": 4,
+    "random_state": 671,
+    "deterministic": true,
+    "force_col_wise": true,
+    "verbosity": -1
+  },
+  "input_whitelist": [
+    "age_days",
+    "direction",
+    "exposure_hour",
+    "prior_topic_feedback",
+    "recent_feedback_n",
+    "recent_long_rate",
+    "static_duration_ms",
+    "switch_rate",
+    "tag",
+    "topic_feedback_n",
+    "topic_long_rate",
+    "topic_recency_groups",
+    "topic_streak",
+    "video_type"
+  ],
+  "versions": {
+    "python": "3.10.18",
+    "sklearn": "1.7.2",
+    "lightgbm": "4.6.0",
+    "numpy": "2.2.6",
+    "pandas": "2.3.3",
+    "scipy": "1.15.3",
+    "pyarrow": "23.0.1"
+  },
+  "LR_S": {
+    "fit_seconds": 114.37525549996644,
+    "encode_seconds_shared": 4.698211199953221,
+    "columns": 89,
+    "iterations": 498
+  },
+  "GBDT_S": {
+    "fit_seconds": 17.00776720000431,
+    "encode_seconds_shared": 4.698211199953221,
+    "columns": 89,
+    "iterations": 100
+  },
+  "LR_SF": {
+    "fit_seconds": 54.57842119992711,
+    "encode_seconds_shared": null,
+    "solver": "newton-cg",
+    "columns": 101,
+    "iterations": 7
+  },
+  "GBDT_SF": {
+    "fit_seconds": 25.76835150003899,
+    "encode_seconds_shared": 7.885675500030629,
+    "solver": "lightgbm",
+    "columns": 101,
+    "iterations": 100
+  },
+  "LR_ST": {
+    "fit_seconds": 64.21073369996157,
+    "encode_seconds_shared": 7.500466299941763,
+    "solver": "newton-cg",
+    "columns": 98,
+    "iterations": 7
+  },
+  "GBDT_ST": {
+    "fit_seconds": 19.713211499969475,
+    "encode_seconds_shared": 7.500466299941763,
+    "solver": "lightgbm",
+    "columns": 98,
+    "iterations": 100
+  },
+  "LR_SFT": {
+    "fit_seconds": 95.57237210008316,
+    "encode_seconds_shared": 10.429324600030668,
+    "solver": "newton-cg",
+    "columns": 110,
+    "iterations": 8
+  },
+  "GBDT_SFT": {
+    "fit_seconds": 22.56441650004126,
+    "encode_seconds_shared": 10.429324600030668,
+    "solver": "lightgbm",
+    "columns": 110,
+    "iterations": 100
+  }
+}

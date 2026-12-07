@@ -1,0 +1,8 @@
+user_id,time_ms,video_id,tag,current_topic,topic_streak,history_groups,topic_feedback_n,topic_long_rate,example_direction,computed_direction,long_view
+10,1650061512672,3099575,39,-1,0,0,0,,undefined,unknown,1
+10,1650061792828,732112,12,39,1,1,0,,explore,explore,0
+10,1650061795393,2948174,39,12,1,2,1,1.0,return,return,0
+10,1650061801500,141186,39,39,1,3,2,0.5,continue,continue,0
+10,1650061804286,3686000,9,39,2,4,0,,explore,explore,0
+10,1650061806633,1873706,9,9,1,5,1,0.0,continue,continue,0
+10,1650061808382,1069216,39,9,2,5,2,0.0,return,return,0

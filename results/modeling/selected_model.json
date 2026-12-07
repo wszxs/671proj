@@ -1,0 +1,8 @@
+{
+  "criterion": "lowest overall validation Brier",
+  "model": "GBDT_SF",
+  "brier": 0.1749013104749354,
+  "roc_auc": 0.7528583654434083,
+  "validation_rows": 933065,
+  "validation_users": 968
+}

@@ -1,0 +1,12 @@
+{
+  "validation_rows": 933065,
+  "models_reproduced": 9,
+  "max_brier_error": 8.326672684688674e-17,
+  "max_auc_error": 0.0,
+  "hour_discrepancies": 157573,
+  "previous_groups_matched_rows": 933041,
+  "overlap_proxy_rows": 68981,
+  "overlap_denominator": "validation exposures whose preceding group is available in the same validation file",
+  "primary_at_least_one_historical_feedback_share": 0.8355066367294883,
+  "immediate_at_least_one_historical_feedback_share": 1.0
+}
