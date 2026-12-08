@@ -141,6 +141,8 @@ def export_session(key, frame, saved, featured, rank):
         prior = reaction(history[ready[-1]], topics[ready[-1]]) if ready else "unknown"
         pairs = [topics[i]!=topics[j] for i,j in zip(window,window[1:]) if min(topics[i],topics[j])>=0]
         available = [r for i in ready for r in history[i]]
+        group_features = dict(recent_feedback_n=len(available), recent_long_rate=share(available),
+                              prior_topic_feedback=prior, switch_rate=np.mean(pairs) if pairs else np.nan)
         cards = []
         for r in rows:
             location = (key[0], ts, r["video_id"])
@@ -149,8 +151,7 @@ def export_session(key, frame, saved, featured, rank):
             direction = ("unknown" if current<0 or not r["tags"] else "continue" if current in r["tags"]
                          else "return" if lags else "explore")
             expected = dict(current_topic=current, topic_streak=streak, direction=direction,
-                            switch_rate=np.mean(pairs) if pairs else np.nan, prior_topic_feedback=prior,
-                            recent_feedback_n=len(available), recent_long_rate=share(available),
+                            **group_features,
                             topic_feedback_n=len(matched), topic_long_rate=share(matched),
                             topic_recency_groups=min(lags, default=-1))
             for col,value in expected.items():
@@ -186,6 +187,7 @@ def export_session(key, frame, saved, featured, rank):
                 chosen[policy] = r["video_id"]
         topic = dominant(rows)
         groups.append(dict(time=int(ts), current=current, dominant=topic, streak=streak, usable=ready,
+                           usable_groups=len(ready), **{k:None if pd.isna(v) else v for k,v in group_features.items()},
                            videos=cards, picks=chosen, reasons=reasons))
         history.append(rows)
         topics.append(topic)
@@ -227,7 +229,7 @@ def main():
     with TemporaryDirectory(dir=OUTPUT) as tmp:
         folder = Path(tmp)
         (folder/"replay.html").write_text(html,encoding="utf-8",newline="\n")
-        pd.DataFrame(manifest).to_csv(folder/"replay_sessions.csv",index=False)
+        pd.DataFrame(manifest).to_csv(folder/"replay_sessions.csv",index=False,lineterminator="\n")
         for name in ("replay.html","replay_sessions.csv"):
             (folder/name).replace(OUTPUT/name)
     print(pd.DataFrame(manifest)[["user_id","session_start_ms","groups","eligible_groups","rows"]].to_string(index=False))

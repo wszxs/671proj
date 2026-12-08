@@ -1,0 +1,3 @@
+split,seed,groups_checked,policies_checked,mismatches,policy_summary_match
+validation,671,500,4,0,True
+test,671,500,4,0,True

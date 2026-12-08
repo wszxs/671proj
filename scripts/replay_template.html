@@ -53,7 +53,7 @@ kbd{border:1px solid var(--line);padding:1px 4px;border-radius:3px;background:#f
 <div class="timeline" id="timeline"></div></aside>
 <section aria-label="Current exposure group"><div class="panel"><div class="groupHead"><div><span id="time" class="kicker"></span><h2 id="title"></h2></div>
 <div class="actions"><button id="reveal" class="primary">Reveal feedback</button><button id="reset">Reset reveals</button></div></div>
-<p class="summary" id="summary"></p><p class="policy" id="policy"></p><div id="outcomes" aria-live="polite"></div></div>
+<p class="summary" id="summary"></p><p class="summary" id="historySummary"></p><p class="policy" id="policy"></p><div id="outcomes" aria-live="polite"></div></div>
 <div class="lanes" id="lanes"></div><details id="unknown"><summary></summary><div></div></details></section></div>
 <footer class="foot"><span>Offline replay of logged exposures only. The platform’s full candidate set is unavailable. Feedback timing is a proxy.</span>
 <span><kbd>←</kbd> <kbd>→</kbd> step &nbsp; <kbd>Space</kbd> reveal / hide &nbsp; <kbd>R</kbd> reset</span></footer></main>
@@ -68,6 +68,7 @@ const clock=t=>stamp(t).slice(11,23);
 const topic=n=>n<0?"Unknown":"#"+n;
 const sec=n=>n==null||n<0?"—":(n/1000).toFixed(2)+" s";
 const pct=n=>n==null?"—":(100*n).toFixed(1)+"%";
+const countLabel=(n,unit)=>n+" "+unit+(n===1?"":"s");
 const score=n=>n==null?"—":n.toFixed(4);
 const badge=(txt,cls="")=>'<span class="badge '+cls+'">'+txt+'</span>';
 const outcome=v=>v.long_view===1?"Long":v.long_view===0?"Not long":"Unavailable";
@@ -117,7 +118,13 @@ function render(){
   $("sessionDate").textContent=stamp(session.start).slice(0,10)+" · Beijing time (UTC+8)";
   $("time").textContent=clock(g.time)+" Beijing time";
   $("title").textContent="Exposure group "+(i+1);
-  $("summary").textContent="Current topic "+topic(g.current)+"   ·   Streak "+g.streak+"   ·   "+g.videos.length+" videos";
+  $("summary").textContent="Current topic "+topic(g.current)+"   ·   Streak "+g.streak+"   ·   "+countLabel(g.videos.length,"video");
+  $("historySummary").textContent=g.usable_groups
+    ? "Usable feedback: "+countLabel(g.recent_feedback_n,"video")+" from "+countLabel(g.usable_groups,"group")+
+      " · "+pct(g.recent_long_rate)+" long · Last usable group's reaction to its topic: "+g.prior_topic_feedback+
+      " · Topic switch rate "+pct(g.switch_rate)
+    : "No usable feedback yet: the previous group never counts, and older groups count only once they could have finished playing."+
+      (g.switch_rate==null?"":" Topic switch rate "+pct(g.switch_rate)+".");
   $("policy").innerHTML=(g.reasons.length?badge("Ineligible")+" "+g.reasons.join(" · "):badge("Eligible","eligible"))+
     ' &nbsp; | &nbsp; Rule priority by training long-view rate &nbsp; '+data.rank.map(d=>label(d)+" "+(100*data.rates[d]).toFixed(2)+"%").join(" → ");
   $("reveal").textContent=shown?"Hide feedback":"Reveal feedback";$("reveal").setAttribute("aria-pressed",String(shown));
@@ -132,7 +139,7 @@ function render(){
     } else if(j<i) status="Outside window";
     return '<button class="event" data-group="'+j+'" aria-current="'+(j===i)+'"><div class="row"><span class="num">G'+(j+1)+
       '</span><span class="time">'+clock(x.time)+'</span></div><small>'+(j?"+"+sec(x.time-groups[j-1].time):"Session start")+
-      ' · '+x.videos.length+' videos</small><small>'+badge("Topic "+topic(x.dominant))+' '+(x.reasons.length?"":badge("Eligible","eligible"))+
+      ' · '+countLabel(x.videos.length,"video")+'</small><small>'+badge("Topic "+topic(x.dominant))+' '+(x.reasons.length?"":badge("Eligible","eligible"))+
       '</small>'+(status?'<small>'+status+'</small>':'')+'</button>';
   }).join("");
   $("lanes").innerHTML=dirs.map(dir=>{

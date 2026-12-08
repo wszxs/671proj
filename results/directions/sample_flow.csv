@@ -1,0 +1,82 @@
+split,source,stage,rule,rows,raw_rows,groups,sessions,users
+train,all,raw_log,"Raw log date in split; sessions count assigned, nonnegative session keys only.",6893576,6893576,1275482,253011,990
+train,standard,raw_log,"Raw log date in split; sessions count assigned, nonnegative session keys only.",6886381,6886381,1275381,252971,990
+train,random,raw_log,"Raw log date in split; sessions count assigned, nonnegative session keys only.",7195,7195,7195,3669,619
+train,all,deduplicated,All retained feature rows after time quarantine and duplicate-key merging.,6836243,6889178,1274488,253011,990
+train,standard,deduplicated,All retained feature rows after time quarantine and duplicate-key merging.,6829050,6881985,1274387,252971,990
+train,random,deduplicated,All retained feature rows after time quarantine and duplicate-key merging.,7193,7193,7193,3669,619
+train,all,tab1,Deduplicated and tab == 1.,4498884,4498889,839123,144715,975
+train,standard,tab1,Deduplicated and tab == 1.,4491846,4491851,839023,144676,975
+train,random,tab1,Deduplicated and tab == 1.,7038,7038,7038,3614,607
+train,all,session_known,Tab 1 and not ambiguous_cross_tab.,4223354,4223359,791659,144715,975
+train,standard,session_known,Tab 1 and not ambiguous_cross_tab.,4216833,4216838,791559,144676,975
+train,random,session_known,Tab 1 and not ambiguous_cross_tab.,6521,6521,6521,3614,600
+train,all,known_direction,Known session and direction in continue / return / explore.,3445345,3445350,645925,93483,973
+train,standard,known_direction,Known session and direction in continue / return / explore.,3440179,3440184,645876,93468,973
+train,random,known_direction,Known session and direction in continue / return / explore.,5166,5166,5166,2764,562
+train,all,two_known_videos,Known-direction rows in groups with at least two such videos.,3401424,3401429,602004,88260,966
+train,standard,two_known_videos,Known-direction rows in groups with at least two such videos.,3396307,3396312,602004,88260,966
+train,random,two_known_videos,Known-direction rows in groups with at least two such videos.,5117,5117,5117,2735,558
+train,all,two_directions,At least two different known directions among those videos.,3057422,3057427,530329,84977,966
+train,standard,two_directions,At least two different known directions among those videos.,3052673,3052678,530329,84977,966
+train,random,two_directions,At least two different known directions among those videos.,4749,4749,4749,2616,550
+train,all,eligible,"Entire group standard, all directions known, valid labels, no conflict, at least two directions.",2745617,2745622,469572,82986,966
+train,standard,eligible,"Entire group standard, all directions known, valid labels, no conflict, at least two directions.",2745617,2745622,469572,82986,966
+train,random,eligible,"Entire group standard, all directions known, valid labels, no conflict, at least two directions.",0,0,0,0,0
+train,all,prediction_sample,"Branch from known_direction: standard, no group conflict, long_view in {0,1}.",3440179,3440184,645876,93468,973
+train,standard,prediction_sample,"Branch from known_direction: standard, no group conflict, long_view in {0,1}.",3440179,3440184,645876,93468,973
+train,random,prediction_sample,"Branch from known_direction: standard, no group conflict, long_view in {0,1}.",0,0,0,0,0
+validation,all,raw_log,"Raw log date in split; sessions count assigned, nonnegative session keys only.",1977674,1977674,364074,76024,987
+validation,standard,raw_log,"Raw log date in split; sessions count assigned, nonnegative session keys only.",1968548,1968548,363923,75974,987
+validation,random,raw_log,"Raw log date in split; sessions count assigned, nonnegative session keys only.",9126,9126,9126,4843,797
+validation,all,deduplicated,All retained feature rows after time quarantine and duplicate-key merging.,1952843,1974242,363344,76024,987
+validation,standard,deduplicated,All retained feature rows after time quarantine and duplicate-key merging.,1943731,1965130,363193,75974,987
+validation,random,deduplicated,All retained feature rows after time quarantine and duplicate-key merging.,9112,9112,9112,4843,797
+validation,all,tab1,Deduplicated and tab == 1.,1319231,1319231,243217,46760,978
+validation,standard,tab1,Deduplicated and tab == 1.,1310212,1310212,243066,46710,978
+validation,random,tab1,Deduplicated and tab == 1.,9019,9019,9019,4786,785
+validation,all,session_known,Tab 1 and not ambiguous_cross_tab.,1203519,1203519,223443,46760,978
+validation,standard,session_known,Tab 1 and not ambiguous_cross_tab.,1195273,1195273,223292,46710,978
+validation,random,session_known,Tab 1 and not ambiguous_cross_tab.,8246,8246,8246,4786,777
+validation,all,known_direction,Known session and direction in continue / return / explore.,939530,939530,176290,29721,968
+validation,standard,known_direction,Known session and direction in continue / return / explore.,933065,933065,176198,29703,968
+validation,random,known_direction,Known session and direction in continue / return / explore.,6465,6465,6465,3603,731
+validation,all,two_known_videos,Known-direction rows in groups with at least two such videos.,927911,927911,164671,28195,961
+validation,standard,two_known_videos,Known-direction rows in groups with at least two such videos.,921538,921538,164671,28195,961
+validation,random,two_known_videos,Known-direction rows in groups with at least two such videos.,6373,6373,6373,3553,726
+validation,all,two_directions,At least two different known directions among those videos.,837691,837691,145523,27165,959
+validation,standard,two_directions,At least two different known directions among those videos.,831794,831794,145523,27165,959
+validation,random,two_directions,At least two different known directions among those videos.,5897,5897,5897,3379,713
+validation,all,eligible,"Entire group standard, all directions known, valid labels, no conflict, at least two directions.",703870,703870,120183,26122,959
+validation,standard,eligible,"Entire group standard, all directions known, valid labels, no conflict, at least two directions.",703870,703870,120183,26122,959
+validation,random,eligible,"Entire group standard, all directions known, valid labels, no conflict, at least two directions.",0,0,0,0,0
+validation,all,prediction_sample,"Branch from known_direction: standard, no group conflict, long_view in {0,1}.",933065,933065,176198,29703,968
+validation,standard,prediction_sample,"Branch from known_direction: standard, no group conflict, long_view in {0,1}.",933065,933065,176198,29703,968
+validation,random,prediction_sample,"Branch from known_direction: standard, no group conflict, long_view in {0,1}.",0,0,0,0,0
+test,all,raw_log,"Raw log date in split; sessions count assigned, nonnegative session keys only.",2884823,2884823,530393,106600,994
+test,standard,raw_log,"Raw log date in split; sessions count assigned, nonnegative session keys only.",2858116,2858116,529127,106122,994
+test,random,raw_log,"Raw log date in split; sessions count assigned, nonnegative session keys only.",26707,26707,26706,13378,974
+test,all,deduplicated,All retained feature rows after time quarantine and duplicate-key merging.,2854914,2881202,529665,106600,994
+test,standard,deduplicated,All retained feature rows after time quarantine and duplicate-key merging.,2828226,2854513,528399,106122,994
+test,random,deduplicated,All retained feature rows after time quarantine and duplicate-key merging.,26688,26689,26688,13378,974
+test,all,tab1,Deduplicated and tab == 1.,1934918,1934918,356834,64065,984
+test,standard,tab1,Deduplicated and tab == 1.,1908373,1908373,355574,63589,984
+test,random,tab1,Deduplicated and tab == 1.,26545,26545,26545,13312,963
+test,all,session_known,Tab 1 and not ambiguous_cross_tab.,1793185,1793185,332631,64065,984
+test,standard,session_known,Tab 1 and not ambiguous_cross_tab.,1768696,1768696,331377,63589,984
+test,random,session_known,Tab 1 and not ambiguous_cross_tab.,24489,24489,24489,13312,959
+test,all,known_direction,Known session and direction in continue / return / explore.,1424529,1424529,267849,42093,982
+test,standard,known_direction,Known session and direction in continue / return / explore.,1405901,1405901,267167,42004,982
+test,random,known_direction,Known session and direction in continue / return / explore.,18628,18628,18628,9617,948
+test,all,two_known_videos,Known-direction rows in groups with at least two such videos.,1408242,1408242,251562,40011,976
+test,standard,two_known_videos,Known-direction rows in groups with at least two such videos.,1390296,1390296,251562,40011,976
+test,random,two_known_videos,Known-direction rows in groups with at least two such videos.,17946,17946,17946,9420,941
+test,all,two_directions,At least two different known directions among those videos.,1266140,1266140,221635,38495,975
+test,standard,two_directions,At least two different known directions among those videos.,1249585,1249585,221635,38495,975
+test,random,two_directions,At least two different known directions among those videos.,16555,16555,16555,8978,935
+test,all,eligible,"Entire group standard, all directions known, valid labels, no conflict, at least two directions.",1002798,1002798,172102,36301,974
+test,standard,eligible,"Entire group standard, all directions known, valid labels, no conflict, at least two directions.",1002798,1002798,172102,36301,974
+test,random,eligible,"Entire group standard, all directions known, valid labels, no conflict, at least two directions.",0,0,0,0,0
+test,all,prediction_sample,"Branch from known_direction: standard, no group conflict, long_view in {0,1}.",1405901,1405901,267167,42004,982
+test,standard,prediction_sample,"Branch from known_direction: standard, no group conflict, long_view in {0,1}.",1405901,1405901,267167,42004,982
+test,random,prediction_sample,"Branch from known_direction: standard, no group conflict, long_view in {0,1}.",0,0,0,0,0
