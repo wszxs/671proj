@@ -1,0 +1,9 @@
+user_id,session_start_ms,selection_reason,groups,eligible_groups,rows,checks_passed
+0,1651467704647,Win example,2,1,13,1:1 rows; current and dominant topics; directions; all 8 history features; score coverage; eligibility; both picks
+0,1651461087729,Loss example,9,6,44,1:1 rows; current and dominant topics; directions; all 8 history features; score coverage; eligibility; both picks
+909,1651655657562,"Seed 671 sample: 8-40 groups, 3+ eligible, all three directions present together, picks disagree in at least one group",12,8,70,1:1 rows; current and dominant topics; directions; all 8 history features; score coverage; eligibility; both picks
+978,1651755973421,"Seed 671 sample: 8-40 groups, 3+ eligible, all three directions present together, picks disagree in at least one group",14,11,83,1:1 rows; current and dominant topics; directions; all 8 history features; score coverage; eligibility; both picks
+221,1651823488439,"Seed 671 sample: 8-40 groups, 3+ eligible, all three directions present together, picks disagree in at least one group",11,8,68,1:1 rows; current and dominant topics; directions; all 8 history features; score coverage; eligibility; both picks
+27,1651550094677,"Seed 671 sample: 8-40 groups, 3+ eligible, all three directions present together, picks disagree in at least one group",8,6,52,1:1 rows; current and dominant topics; directions; all 8 history features; score coverage; eligibility; both picks
+702,1651666368919,"Seed 671 sample: 8-40 groups, 3+ eligible, all three directions present together, picks disagree in at least one group",33,20,190,1:1 rows; current and dominant topics; directions; all 8 history features; score coverage; eligibility; both picks
+487,1651897319389,"Seed 671 sample: 8-40 groups, 3+ eligible, all three directions present together, picks disagree in at least one group",9,5,59,1:1 rows; current and dominant topics; directions; all 8 history features; score coverage; eligibility; both picks

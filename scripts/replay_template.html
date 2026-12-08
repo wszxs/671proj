@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:">
+<title>Session replay · KuaiRand</title>
+<style>
+:root{color-scheme:light;--paper:#f3f4f0;--ink:#182d2c;--muted:#536866;--line:#cdd5cf;--green:#096554;--purple:#654984;--gold:#ab731e}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.4 "Segoe UI",Arial,sans-serif}
+header{background:#143c37;color:#fff;padding:14px clamp(18px,3vw,60px);display:flex;align-items:center;justify-content:space-between}
+.brand{font-size:20px;font-weight:700;letter-spacing:-.4px}.mark{display:inline-flex;align-items:end;gap:3px;margin-right:10px}
+.mark i{background:#a1dab6;width:5px;height:13px}.mark i:nth-child(2){height:21px}.mark i:nth-child(3){height:17px}
+.protocol,.kicker{font:600 12px/1.4 Consolas,monospace;text-transform:uppercase;letter-spacing:.09em}
+main{max-width:1920px;margin:auto;padding:24px clamp(18px,3vw,60px) 10px}
+h1,h2,h3,p{margin:0}h1{font:normal clamp(32px,2.5vw,46px)/1.1 Georgia,serif;letter-spacing:-1.5px}
+.heading,.controls,.groupHead,.foot,.actions,.row,.badges{display:flex;align-items:center;gap:10px}.heading,.groupHead,.foot{justify-content:space-between}
+select,button{font:inherit;color:var(--ink);border:1px solid #a9b8b0;border-radius:6px;background:#fff;padding:7px 12px}
+button,select,input{cursor:pointer}button:hover:not(:disabled){background:#ebf3ed}button:disabled{opacity:.38;cursor:default}
+:focus-visible{outline:3px solid #197eaf;outline-offset:2px}.kicker{color:var(--muted);display:block;margin-bottom:4px}
+.heading select{min-width:270px}.controls{padding:12px 0;margin:14px 0 16px;border-block:1px solid var(--line);gap:12px}
+.controls input{accent-color:var(--green);min-width:80px;flex:1}.position{min-width:110px;font-variant-numeric:tabular-nums}
+.layout{display:grid;grid-template-columns:clamp(235px,20vw,340px) minmax(0,1fr);gap:24px;align-items:start}
+aside,.panel{border:1px solid var(--line);border-radius:10px;background:#fafbf8}aside{overflow:hidden}
+.sideHead{padding:14px 16px;border-bottom:1px solid var(--line)}h2{font-size:21px;letter-spacing:-.5px}.muted,small{color:var(--muted)}
+.timeline{max-height:calc(100vh - 330px);min-height:240px;overflow:auto;padding:5px 7px}
+.event{display:block;width:100%;margin:3px 0;text-align:left;padding:8px;border:1px solid transparent;background:transparent}
+.event[aria-current=true]{background:#e1eee4;border-color:#78a58d;box-shadow:inset 3px 0 var(--green)}
+.event .row{justify-content:space-between}.time, .num{font:600 15px Consolas,monospace}.event small{display:block;margin-top:4px;font-size:13px}
+.tag,.badge{display:inline-block;padding:2px 7px;border-radius:4px;background:#e9eeea;color:#36504b;font:600 12px/1.45 "Segoe UI",sans-serif}
+.eligible,.model,.usable{background:#d6ede0;color:#075440}.rule{background:#ede4f4;color:#5a3971}.pending{background:#f6ead3;color:#745515}
+.panel{padding:16px 20px;margin-bottom:14px}.groupHead{align-items:start}.groupHead h2{font:normal 31px Georgia,serif}
+.primary{background:var(--green);border-color:var(--green);color:white;font-weight:600}.primary:hover:not(:disabled){background:#085141}
+.summary{margin:9px 0;font-size:15px}.policy{border-top:1px solid var(--line);padding-top:9px;color:var(--muted);font-size:14px}
+.result{margin:10px 0 0;padding:8px 12px;background:#e4f0e8;border-radius:5px}
+.lanes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.lane{border-top:3px solid var(--green);min-width:0}
+.lane:nth-child(2){border-color:var(--purple)}.lane:nth-child(3){border-color:var(--gold)}
+.lane h3{padding:8px 2px;font-size:18px}.lane h3 span{float:right;color:var(--muted);font:normal 15px Consolas,monospace}
+.card{border:1px solid var(--line);background:white;padding:12px 14px;border-radius:7px;margin-bottom:8px}
+.card .row,.meterLabel{display:flex;justify-content:space-between;align-items:center}.card strong{font:600 17px Consolas,monospace}
+.card .badges{gap:4px;flex-wrap:wrap;margin-top:5px}.card small{font-size:13px}.meterLabel{font-size:14px;margin-top:8px}
+.bar{height:5px;border-radius:6px;background:#e6ece6;margin:4px 0 8px;overflow:hidden}.bar i{display:block;height:100%;background:var(--green)}
+.stats{font-size:13px;color:var(--muted);line-height:1.6}.outcome{border-top:1px solid var(--line);margin-top:7px;padding-top:6px;font-weight:650}
+details{border:1px solid var(--line);border-radius:6px;margin-top:12px;padding:9px 14px}summary{cursor:pointer}
+.empty{color:var(--muted);font-size:14px;padding:10px 0}.foot{border-top:1px solid var(--line);margin-top:18px;padding:10px 0;color:var(--muted);font-size:13px;flex-wrap:wrap}
+kbd{border:1px solid var(--line);padding:1px 4px;border-radius:3px;background:#fff}.book{font-size:13px;margin:4px 4px 0 0}
+@media(max-width:900px){.layout{grid-template-columns:1fr}.timeline{display:flex;min-height:0;max-height:none}.event{min-width:190px}.heading,.groupHead{align-items:start;flex-wrap:wrap}.protocol{font-size:10px}.heading select{min-width:0}}
+@media(max-width:650px){.lanes{grid-template-columns:1fr}.controls{flex-wrap:wrap}.heading select{max-width:90vw}.actions{flex-wrap:wrap}}
+</style></head><body>
+<header><span class="brand"><span aria-hidden="true" class="mark"><i></i><i></i><i></i></span>KuaiRand</span><span class="protocol">SI 671 &nbsp; / &nbsp; Tab 1 · Test sessions</span></header>
+<main><div class="heading"><div><span class="kicker">Direction selection experiment</span><h1>Session replay</h1></div>
+<label><span class="kicker">Session</span><select id="session"></select></label></div>
+<nav class="controls" aria-label="Group navigation"><button id="prev" aria-label="Previous group">← Prev</button><span class="position" id="pos"></span>
+<input type="range" min="0" step="1" id="slider" aria-label="Group in session"><button id="next" aria-label="Next group">Next →</button></nav>
+<div class="layout"><aside><div class="sideHead"><h2>Session timeline</h2><small id="sessionDate"></small><div id="bookmarks"></div></div>
+<div class="timeline" id="timeline"></div></aside>
+<section aria-label="Current exposure group"><div class="panel"><div class="groupHead"><div><span id="time" class="kicker"></span><h2 id="title"></h2></div>
+<div class="actions"><button id="reveal" class="primary">Reveal feedback</button><button id="reset">Reset reveals</button></div></div>
+<p class="summary" id="summary"></p><p class="policy" id="policy"></p><div id="outcomes" aria-live="polite"></div></div>
+<div class="lanes" id="lanes"></div><details id="unknown"><summary></summary><div></div></details></section></div>
+<footer class="foot"><span>Offline replay of logged exposures only. The platform’s full candidate set is unavailable. Feedback timing is a proxy.</span>
+<span><kbd>←</kbd> <kbd>→</kbd> step &nbsp; <kbd>Space</kbd> reveal / hide &nbsp; <kbd>R</kbd> reset</span></footer></main>
+<script id="payload" type="application/json">__REPLAY_JSON__</script>
+<script>
+"use strict";
+const data=JSON.parse(document.getElementById("payload").textContent);
+const $=id=>document.getElementById(id);
+const label=s=>s[0].toUpperCase()+s.slice(1);
+const stamp=t=>new Date(t+8*3600000).toISOString();
+const clock=t=>stamp(t).slice(11,23);
+const topic=n=>n<0?"Unknown":"#"+n;
+const sec=n=>n==null||n<0?"—":(n/1000).toFixed(2)+" s";
+const pct=n=>n==null?"—":(100*n).toFixed(1)+"%";
+const score=n=>n==null?"—":n.toFixed(4);
+const badge=(txt,cls="")=>'<span class="badge '+cls+'">'+txt+'</span>';
+const outcome=v=>v.long_view===1?"Long":v.long_view===0?"Not long":"Unavailable";
+const dirs=["continue","return","explore"];
+let s=0, i=0;
+const reveals=new Set();
+const revealKey=j=>s+"/"+j;
+function go(j){
+  i=Math.max(0,Math.min(j,data.sessions[s].groups.length-1));
+  $("unknown").open=false;
+  render();
+  const cur=$("timeline").querySelector('[aria-current=true]');
+  const box=$("timeline");
+  if(box.scrollHeight>box.clientHeight) box.scrollTop=cur.offsetTop-box.firstElementChild.offsetTop-box.clientHeight/2+cur.offsetHeight/2;
+  else box.scrollLeft=cur.offsetLeft-box.firstElementChild.offsetLeft-box.clientWidth/2+cur.offsetWidth/2;
+}
+function switchSession(index){
+  s=index;
+  const marks=Object.entries(data.sessions[s].bookmarks);
+  $("bookmarks").replaceChildren();
+  for(const [name,j] of marks){
+    const btn=document.createElement("button");btn.className="book";btn.textContent=name+" · G"+(j+1);
+    btn.onclick=()=>go(j);$("bookmarks").append(btn);
+  }
+  go(marks.length?marks[0][1]:0);
+}
+function card(v,g,shown){
+  let badges=[];
+  if(v.video_id===g.picks.dynamic) badges.push(badge("Model pick","model"));
+  if(v.video_id===g.picks.historical) badges.push(badge("Rule pick","rule"));
+  if(v.is_rand) badges.push(badge("Random exposure","pending"));
+  return '<article class="card"><div class="row"><strong>'+v.video_id+'</strong><small>'+sec(v.static_duration_ms)+'</small></div>'+
+    '<small>Tags '+(v.tags.map(n=>"#"+n).join(" · ")||"—")+'</small>'+
+    (badges.length?'<div class="badges">'+badges.join("")+'</div>':'')+
+    '<div class="meterLabel"><span>GBDT_SFT</span><b>'+score(v.GBDT_SFT)+'</b></div>'+
+    '<div class="bar"><i style="width:'+100*(v.GBDT_SFT||0)+'%"></i></div>'+
+    '<div class="stats">GBDT_S &nbsp;'+score(v.GBDT_S)+'<br>Topic feedback &nbsp;'+v.topic_feedback_n+
+    ' &nbsp;·&nbsp; Long rate &nbsp;'+pct(v.topic_long_rate)+'<br>Tag recency &nbsp;'+
+    (v.topic_recency_groups<0?"Unseen in window":v.topic_recency_groups+" group(s) ago")+'</div>'+
+    (shown?'<div class="outcome">'+outcome(v)+' · Play '+sec(v.play_time_ms)+'</div>':'')+'</article>';
+}
+function render(){
+  const session=data.sessions[s], groups=session.groups, g=groups[i], shown=reveals.has(revealKey(i));
+  const count=groups.length;
+  $("slider").max=count-1;$("slider").value=i;$("prev").disabled=i===0;$("next").disabled=i===count-1;
+  $("pos").textContent="Group "+(i+1)+" / "+count;
+  $("sessionDate").textContent=stamp(session.start).slice(0,10)+" · Beijing time (UTC+8)";
+  $("time").textContent=clock(g.time)+" Beijing time";
+  $("title").textContent="Exposure group "+(i+1);
+  $("summary").textContent="Current topic "+topic(g.current)+"   ·   Streak "+g.streak+"   ·   "+g.videos.length+" videos";
+  $("policy").innerHTML=(g.reasons.length?badge("Ineligible")+" "+g.reasons.join(" · "):badge("Eligible","eligible"))+
+    ' &nbsp; | &nbsp; Rule priority by training long-view rate &nbsp; '+data.rank.map(d=>label(d)+" "+(100*data.rates[d]).toFixed(2)+"%").join(" → ");
+  $("reveal").textContent=shown?"Hide feedback":"Reveal feedback";$("reveal").setAttribute("aria-pressed",String(shown));
+  $("outcomes").innerHTML=shown&&!g.reasons.length?'<div class="result">'+["dynamic","historical"].map((p,n)=>
+    (n?"Rule pick":"Model pick")+" · "+outcome(g.videos.find(v=>v.video_id===g.picks[p]))).join(" &nbsp; | &nbsp; ")+'</div>':"";
+  $("timeline").innerHTML=groups.map((x,j)=>{
+    let status="";
+    if(j<i && i-j<=5){
+      const ready=g.usable.includes(j);
+      status=badge(ready?"Usable":"Pending",ready?"usable":"pending");
+      if(ready && (shown||reveals.has(revealKey(j)))) status+=" "+x.videos.filter(v=>v.long_view===1).length+"/"+x.videos.length+" long";
+    } else if(j<i) status="Outside window";
+    return '<button class="event" data-group="'+j+'" aria-current="'+(j===i)+'"><div class="row"><span class="num">G'+(j+1)+
+      '</span><span class="time">'+clock(x.time)+'</span></div><small>'+(j?"+"+sec(x.time-groups[j-1].time):"Session start")+
+      ' · '+x.videos.length+' videos</small><small>'+badge("Topic "+topic(x.dominant))+' '+(x.reasons.length?"":badge("Eligible","eligible"))+
+      '</small>'+(status?'<small>'+status+'</small>':'')+'</button>';
+  }).join("");
+  $("lanes").innerHTML=dirs.map(dir=>{
+    const vs=g.videos.filter(v=>v.direction===dir&&v.GBDT_SFT!=null).sort((a,b)=>b.GBDT_SFT-a.GBDT_SFT||a.video_id-b.video_id);
+    return '<section class="lane"><h3>'+label(dir)+' <span>'+vs.length+'</span></h3>'+
+      (vs.map(v=>card(v,g,shown)).join("")||'<p class="empty">No candidates</p>')+'</section>';
+  }).join("");
+  const rest=g.videos.filter(v=>!dirs.includes(v.direction)||v.GBDT_SFT==null);
+  $("unknown").querySelector("summary").textContent="Unknown / not scored ("+rest.length+")";
+  $("unknown").lastElementChild.innerHTML=rest.map(v=>card(v,g,shown)).join("")||'<p class="empty">No candidates</p>';
+}
+data.sessions.forEach((session,n)=>{
+  const names=Object.keys(session.bookmarks).join(" / ")||"Sample session";
+  $("session").add(new Option(names+" · User "+session.user+" · "+clock(session.start),n));
+});
+function toggle(){const k=revealKey(i);if(reveals.has(k)) reveals.delete(k);else reveals.add(k);render();}
+function reset(){reveals.clear();render();}
+$("session").onchange=e=>switchSession(Number(e.target.value));
+$("prev").onclick=()=>go(i-1);$("next").onclick=()=>go(i+1);$("slider").oninput=e=>go(Number(e.target.value));
+$("timeline").onclick=e=>{const btn=e.target.closest("[data-group]");if(btn) go(Number(btn.dataset.group));};
+$("reveal").onclick=toggle;$("reset").onclick=reset;
+document.addEventListener("keydown",e=>{
+  if(e.altKey||e.ctrlKey||e.metaKey) return;
+  if(e.key==="ArrowLeft") go(i-1);else if(e.key==="ArrowRight") go(i+1);
+  else if(e.key===" "){if(!e.repeat) toggle();}else if(e.key.toLowerCase()==="r") reset();else return;
+  e.preventDefault();
+});
+switchSession(0);
+</script></body></html>
