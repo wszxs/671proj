@@ -157,16 +157,17 @@ def main():
     counts = ["rows","raw_rows","groups","sessions","users"]
     table[counts] = table[counts].astype("Int64")
     totals = table.query("source=='all'").set_index(["split","stage"])
-    lines = ["# 样本筛选流程", "", "各格依次列出组数 / 用户数 / 曝光行数，覆盖两种曝光来源。", "",
-             "| 阶段 | 训练 | 验证 | 测试 |","|---|---:|---:|---:|"]
+    lines = ["# Sample filtering", "", "Each cell shows groups / users / exposure rows across both sources.", "",
+             "| Stage | Train | Validation | Test |","|---|---:|---:|---:|"]
     for stage in RULE:
         cells = []
         for split in SPLITS:
             row = totals.loc[(split,stage)]
             cells.append(" / ".join("—" if pd.isna(row[c]) else f"{row[c]:,}" for c in ["groups","users","rows"]))
         lines.append("| "+" | ".join([stage]+cells)+" |")
-    lines.extend(["","组键为用户、毫秒和界面。会话按用户和非负起始毫秒计数，跨期会话在两期分别计入。"
-                  "各来源先按完整组判定筛选条件，再统计属于该来源的行以及包含这些行的组、会话和用户。",""])
+    lines.extend(["","The group key is (user, millisecond, tab). Sessions are keyed by user and nonnegative start "
+                  "timestamp. A session spanning two splits counts in both. Group filters use all candidates. "
+                  "Source-specific counts include the rows of that source and the groups, sessions and users containing them.",""])
     for stage in RULE:
         lines.append(f"- `{stage}` — {totals.loc[('train',stage),'rule']}")
     table.to_csv(OUT/"sample_flow.csv",index=False)
