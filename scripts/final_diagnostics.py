@@ -148,7 +148,7 @@ def rollup():
     df = pd.DataFrame(rows)
     df.to_csv(OUT/"sensitivity_summary.csv",index=False)
     df = df[df.split=="test"].iloc[::-1]
-    fig,ax = plt.subplots(figsize=(7.3,3.5))
+    fig,ax = plt.subplots(figsize=(9.2,3.5))
     y = np.arange(len(df))
     ax.axvline(0,color="0.6",linestyle="--")
     ax.errorbar(df.gain*100,y,xerr=100*np.stack([df.gain-df.low,df.high-df.gain]),
@@ -161,7 +161,7 @@ def rollup():
            title="Dynamic versus historical direction choice on the test set")
     ax.grid(axis="x",alpha=.2)
     fig.tight_layout()
-    fig.savefig(OUT/"test_direction_stability.png",dpi=170)
+    fig.savefig(OUT/"test_direction_stability.png",dpi=170,bbox_inches="tight",pad_inches=.15)
     plt.close(fig)
 
 
