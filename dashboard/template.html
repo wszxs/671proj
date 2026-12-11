@@ -1,0 +1,362 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Short-video recommendation replay · SI 671</title>
+  <style>
+    :root {
+      --ink: #17253a; --muted: #536175; --rule: #dce3ec; --paper: #fff;
+      --page: #f3f5f9; --navy: #13243b; --blue: #214ee0; --mint: #a8f0d0;
+      --continue: #2456c3; --return: #087961; --explore: #9c520e;
+      font: 15px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--ink); background: var(--page); font-variant-numeric: tabular-nums;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; }
+    h1, h2, h3, p { margin: 0; }
+    button, select { font: inherit; }
+    button:not(:disabled), select, summary { cursor: pointer; }
+    :focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
+    [hidden] { display: none !important; }
+    .wrap { width: min(1360px, calc(100% - 80px)); margin-inline: auto; }
+    .hero { background: var(--navy); color: white; border-bottom: 4px solid #72d7b2; }
+    .hero .wrap { padding-block: 26px 29px; }
+    .topline, .summary, .section-heading, .controls, .picker, .metric-row, .card-top,
+    .option-meta, .history-label, .selection-head { display: flex; align-items: center; }
+    .topline { justify-content: space-between; gap: 12px; }
+    .course { color: var(--mint); font-size: .78rem; letter-spacing: .12em; font-weight: 750; text-transform: uppercase; }
+    .dataset { color: #dce8f5; font-size: .83rem; }
+    h1 { margin-top: 12px; font-size: clamp(2rem, 4.4vw, 3.55rem); line-height: 1.06; letter-spacing: -.045em; }
+    .hero-copy { margin-top: 8px; color: #dce8f5; font-size: 1rem; }
+    main.wrap { padding-block: 23px 34px; }
+    .panel, .summary, .controls { border: 1px solid var(--rule); border-radius: 12px; background: var(--paper); }
+    .summary { padding: 14px 19px; gap: 14px 28px; flex-wrap: wrap; }
+    .summary-title { flex: 1 1 180px; }
+    .summary-title p, .subtext, .quiet { color: var(--muted); font-size: .83rem; }
+    .summary-title h2, .section-heading h2 { font-size: 1.14rem; letter-spacing: -.017em; }
+    .metric-row { gap: 20px 32px; flex-wrap: wrap; }
+    .metric { min-width: 107px; }
+    .metric strong { display: block; font-size: 1.55rem; line-height: 1.12; letter-spacing: -.04em; }
+    .metric span { color: var(--muted); font-size: .76rem; }
+    .metric.gain strong { color: var(--return); }
+    .controls { margin-block: 16px; padding: 12px 16px; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+    .picker { gap: 10px; flex-wrap: wrap; }
+    .picker label { font-size: .86rem; font-weight: 700; }
+    select, .step-button { border: 1px solid #bac7d8; border-radius: 7px; background: white; color: var(--ink); min-height: 36px; padding: 5px 8px; }
+    .step-button { width: 35px; font-size: 1.05rem; }
+    .step-button:disabled { opacity: .48; }
+    #decision-time { color: var(--muted); font-size: .84rem; }
+    .workspace { display: grid; grid-template-columns: minmax(210px, .86fr) minmax(0, 3fr); gap: 16px; align-items: start; }
+    .panel { padding: 17px; min-width: 0; }
+    .section-heading { justify-content: space-between; gap: 10px 16px; flex-wrap: wrap; }
+    .section-heading .subtext { margin-top: 1px; }
+    .history-panel > .subtext { margin-block: 6px 12px; }
+    .history-panel dl { margin: 0; }
+    .history-panel dt { color: var(--muted); font-size: .76rem; }
+    .history-panel dd { margin: 2px 0 8px; font-weight: 700; font-size: .93rem; }
+    .history-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(84px, 1fr)); gap: 3px 8px; }
+    .history-entry { border-top: 1px solid var(--rule); padding-block: 8px; }
+    .history-label { justify-content: space-between; gap: 8px; flex-wrap: wrap; font-size: .81rem; }
+    .history-label strong { color: var(--ink); }
+    .used { color: var(--return); font-weight: 650; }
+    .candidate-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 11px; margin-top: 13px; }
+    .direction { --accent: var(--continue); --tint: #edf3ff; min-width: 0; }
+    .direction.return { --accent: var(--return); --tint: #e8f7f0; }
+    .direction.explore { --accent: var(--explore); --tint: #fff2e4; }
+    .direction-header { background: var(--tint); color: var(--accent); border-top: 3px solid var(--accent); padding: 7px 10px; border-radius: 6px; }
+    .direction-header h3 { font-size: .96rem; }
+    .direction-header p { font-size: .72rem; color: var(--ink); }
+    .candidate { margin-top: 6px; border: 1px solid var(--rule); border-radius: 7px; padding: 8px 9px; }
+    .candidate.selected { border-color: var(--accent); }
+    .card-top { justify-content: space-between; gap: 3px 8px; flex-wrap: wrap; }
+    .video-id { font-size: .88rem; font-weight: 750; }
+    .score { font-weight: 750; font-size: .89rem; color: var(--accent); }
+    .bar { height: 4px; margin-block: 5px; border-radius: 7px; overflow: hidden; background: var(--tint); }
+    .bar-value { height: 100%; width: var(--score); background: var(--accent); border-radius: 7px; }
+    .option-meta { color: var(--muted); font-size: .74rem; gap: 4px 8px; flex-wrap: wrap; }
+    .candidate .option-meta + .option-meta { margin-top: 3px; }
+    .option-meta .badge { color: var(--ink); background: var(--page); padding: 1px 4px; border-radius: 3px; }
+    .empty-direction { margin-top: 8px; padding: 8px; border: 1px dashed var(--rule); border-radius: 6px; }
+    .selection { margin-top: 15px; }
+    .selection-head { justify-content: space-between; gap: 8px 12px; flex-wrap: wrap; }
+    .selection-head h3 { font-size: 1rem; }
+    .reveal { color: white; background: var(--blue); border: 1px solid transparent; border-radius: 7px; padding: 7px 12px; font-weight: 700; font-size: .82rem; min-height: 35px; }
+    .reveal[aria-pressed="true"] { background: #edf3ff; border-color: #a9bdf4; color: #183ba3; }
+    .choice-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 8px; }
+    .choice { border: 1px solid var(--rule); border-radius: 8px; padding: 9px 11px; }
+    .choice strong { display: block; font-size: .87rem; }
+    .choice p { color: var(--muted); font-size: .77rem; margin-top: 2px; }
+    .choice .choice-video { color: var(--ink); font-size: .91rem; font-weight: 650; margin-top: 6px; }
+    .outcome { font-weight: 700; }
+    .long { color: var(--return) !important; }
+    .short { color: #894108 !important; }
+    #outcome-summary { margin-top: 8px; font-size: .84rem; }
+    details { margin-top: 13px; color: var(--muted); font-size: .8rem; }
+    summary { width: fit-content; font-weight: 650; }
+    details p { margin-top: 5px; }
+    @media (max-width: 1000px) {
+      .wrap { width: calc(100% - 38px); }
+      .workspace { grid-template-columns: minmax(170px, .82fr) minmax(0, 3fr); }
+      .panel { padding: 13px; }
+    }
+    @media (max-width: 740px) {
+      .workspace { grid-template-columns: 1fr; }
+      .wrap { width: calc(100% - 24px); }
+      .hero .wrap { padding-block: 17px 20px; }
+      .summary { gap: 12px; }
+      .metric-row { gap: 12px 20px; }
+      .history-grid { grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); }
+    }
+    @media (max-width: 520px) {
+      .candidate-grid { grid-template-columns: 1fr; }
+      .candidate { padding: 8px 10px; }
+      .choice-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="wrap">
+      <div class="topline"><span class="course">SI 671 · Applied Machine Learning</span><span class="dataset">KuaiRand-1K · Interface 1</span></div>
+      <h1>Short-video recommendation replay</h1>
+      <p class="hero-copy">When should a recommender continue, return, or explore?</p>
+    </div>
+  </header>
+  <main class="wrap">
+    <section class="summary" aria-labelledby="results-heading">
+      <div class="summary-title">
+        <h2 id="results-heading">Held-out results</h2>
+        <p id="test-population"></p>
+      </div>
+      <div class="metric-row">
+        <div class="metric"><strong id="dynamic-rate"></strong><span>Dynamic policy</span></div>
+        <div class="metric"><strong id="historical-rate"></strong><span>Historical policy</span></div>
+        <div class="metric gain"><strong id="gain"></strong><span id="gain-interval"></span></div>
+      </div>
+    </section>
+    <section class="controls" aria-label="Replay controls">
+      <div class="picker">
+        <label id="session-label" for="session">Test case</label>
+        <select id="session"></select>
+      </div>
+      <div class="picker" id="decision-picker" hidden>
+        <button type="button" class="step-button" id="previous" aria-label="Previous decision">‹</button>
+        <label for="decision">Decision</label>
+        <select id="decision"></select>
+        <button type="button" class="step-button" id="next" aria-label="Next decision">›</button>
+      </div>
+      <time id="decision-time"></time>
+    </section>
+    <div class="workspace">
+      <aside class="panel history-panel" aria-labelledby="history-heading">
+        <div class="section-heading"><h2 id="history-heading">Before this decision</h2></div>
+        <p class="subtext" id="history-note"></p>
+        <dl id="history-summary" class="history-grid"></dl>
+        <div id="history-timeline"></div>
+      </aside>
+      <section class="panel" aria-labelledby="candidates-heading">
+        <div class="section-heading">
+          <div><h2 id="candidates-heading">Candidate videos</h2><p class="subtext">Full model’s predicted probability of a long watch</p></div>
+          <span id="candidate-count" class="quiet"></span>
+        </div>
+        <div class="candidate-grid" id="candidates"></div>
+        <section class="selection" aria-labelledby="selection-heading">
+          <div class="selection-head">
+            <h3 id="selection-heading">What each policy picked</h3>
+            <button type="button" class="reveal" id="reveal" aria-pressed="false" aria-controls="candidates choices outcome-summary">Reveal recorded feedback</button>
+          </div>
+          <div class="choice-grid" id="choices"></div>
+          <p id="outcome-summary" role="status" aria-live="polite"></p>
+        </section>
+      </section>
+    </div>
+    <details>
+      <summary>Data and evaluation</summary>
+      <p>Test period: May 2–8, 2022. Each eligible group contains standard exposures for the same user, interface, and millisecond, with at least two known directions. The reported rates use each policy’s top pick and count each group once.</p>
+      <p>A long watch is at least 18 seconds, or the full video if shorter. Recorded outcomes describe already-exposed videos. Estimating deployment impact requires a separate experiment.</p>
+      <p id="source-note"></p>
+    </details>
+  </main>
+  <script id="replay-data" type="application/json">__REPLAY_DATA__</script>
+  <script>
+    const data = JSON.parse(document.getElementById('replay-data').textContent);
+    const $ = id => document.getElementById(id);
+    const labels = {continue: 'Continue', return: 'Return', explore: 'Explore'};
+    const descriptions = {continue: 'Current topic', return: 'Another recent topic', explore: 'Outside the recent window'};
+    const reactions = {long: 'Long watch', brief: 'Brief watch', zero: 'Zero playback', other: 'Other watch', unknown: 'Unavailable'};
+    const formatTime = new Intl.DateTimeFormat('en-GB', {timeZone: 'Asia/Shanghai', hour: '2-digit', minute: '2-digit', second: '2-digit', hourCycle: 'h23'});
+    const formatDate = new Intl.DateTimeFormat('en-US', {timeZone: 'Asia/Shanghai', month: 'short', day: 'numeric', year: 'numeric'});
+    const integers = new Intl.NumberFormat('en-US');
+    const percent = (value, digits = 1) => value === null ? 'Unavailable' : `${(value * 100).toFixed(digits)}%`;
+    const full = data.mode === 'full';
+    let sessionIndex = 0;
+    let decisionIndex = 0;
+    let revealed = false;
+
+    function element(tag, className, text) {
+      const node = document.createElement(tag);
+      if (className) node.className = className;
+      if (text != null) node.textContent = text;
+      return node;
+    }
+
+    function labelValue(label, value) {
+      const pair = element('div');
+      pair.append(element('dt', '', label), element('dd', '', value));
+      return pair;
+    }
+
+    function renderHistory(group) {
+      $('history-note').textContent = full
+        ? 'Earlier groups in the same session, oldest first.'
+        : 'Saved pre-decision features from the test case. The published CSV contains summary features.';
+      $('history-summary').replaceChildren(
+        ...(full ? [labelValue('Current topic', group.currentTopic === null ? 'Unavailable' : `Tag ${group.currentTopic}`)] : []),
+        labelValue('Usable feedback', `${group.feedbackCount} video${group.feedbackCount === 1 ? '' : 's'}`),
+        labelValue('Recent long-watch rate', percent(group.recentLongRate)),
+        labelValue('Latest usable topic reaction', reactions[group.priorFeedback] || 'Unavailable'),
+      );
+      $('history-timeline').replaceChildren(...(group.history || []).map(entry => {
+        const block = element('div', 'history-entry');
+        const line = element('div', 'history-label');
+        line.append(element('strong', '', entry.topic === null ? 'Topic unavailable' : `Tag ${entry.topic}`),
+                    element('span', 'quiet', formatTime.format(entry.timeMs)));
+        const observed = `${entry.observedLong}/${entry.observedFeedback} long watches`;
+        block.append(line, element('p', 'quiet', `${entry.videos} video${entry.videos === 1 ? '' : 's'} · ${observed}`),
+                     element('p', entry.used ? 'quiet used' : 'quiet', entry.used ? 'Feedback available to model' : 'Feedback excluded by timing rule'));
+        return block;
+      }));
+    }
+
+    function outcome(candidate) {
+      return element('span', `outcome ${candidate.longWatch ? 'long' : 'short'}`,
+                     candidate.longWatch ? 'Long watch' : 'No long watch');
+    }
+
+    function candidateCard(candidate, group) {
+      const dynamic = candidate.id === group.dynamicId;
+      const historical = candidate.id === group.historicalId;
+      const article = element('article', `candidate${dynamic || historical ? ' selected' : ''}`);
+      const top = element('div', 'card-top');
+      top.append(element('span', 'video-id', `Video ${candidate.id}`), element('span', 'score', percent(candidate.score)));
+      const bar = element('div', 'bar');
+      bar.setAttribute('aria-hidden', 'true');
+      const fill = element('div', 'bar-value');
+      fill.style.setProperty('--score', percent(candidate.score));
+      bar.append(fill);
+      const meta = element('div', 'option-meta');
+      const topic = candidate.tags.length === 1 ? 'Tag' : 'Tags';
+      meta.append(element('span', '', `${topic} ${candidate.tags.join(', ')}`),
+                  element('span', '', candidate.durationMs > 0 ? `${(candidate.durationMs / 1000).toFixed(1)} s` : 'Duration unavailable'));
+      article.append(top, bar, meta);
+      if (dynamic || historical || revealed) {
+        const picks = element('div', 'option-meta');
+        if (dynamic) picks.append(element('span', 'badge', 'Dynamic pick'));
+        if (historical) picks.append(element('span', 'badge', 'Historical pick'));
+        if (revealed) picks.append(outcome(candidate));
+        article.append(picks);
+      }
+      return article;
+    }
+
+    function renderCandidates(group) {
+      $('candidate-count').textContent = `${group.candidates.length} logged candidates`;
+      $('candidates').replaceChildren(...Object.keys(labels).map(direction => {
+        const section = element('section', `direction ${direction}`);
+        const header = element('div', 'direction-header');
+        const candidates = group.candidates.filter(candidate => candidate.direction === direction);
+        header.append(element('h3', '', `${labels[direction]} · ${candidates.length}`),
+                      element('p', '', descriptions[direction]));
+        section.append(header);
+        if (candidates.length) section.append(...candidates.map(candidate => candidateCard(candidate, group)));
+        else section.append(element('p', 'quiet empty-direction', 'No logged candidates'));
+        return section;
+      }));
+    }
+
+    function renderChoices(group) {
+      const dynamic = group.candidates.find(candidate => candidate.id === group.dynamicId);
+      const historical = group.candidates.find(candidate => candidate.id === group.historicalId);
+      const priority = data.directionOrder.map(direction =>
+        `${labels[direction]} ${percent(data.directionRates[direction])}`).join(' → ');
+      const choices = [
+        [dynamic, 'Dynamic policy', 'Takes the highest score in the group.'],
+        [historical, 'Historical direction policy', `Training order: ${priority}. Uses the same model within the first available direction.`],
+      ];
+      $('choices').replaceChildren(...choices.map(([candidate, title, explanation]) => {
+        const panel = element('article', 'choice');
+        panel.append(element('strong', '', title),
+                     element('p', 'choice-video', `${labels[candidate.direction]} · Video ${candidate.id} · ${percent(candidate.score)}`),
+                     element('p', '', explanation));
+        if (revealed) panel.append(outcome(candidate));
+        return panel;
+      }));
+      let result = '';
+      if (revealed) {
+        if (dynamic.id === historical.id) result = 'Both policies picked the same video.';
+        else if (dynamic.longWatch === historical.longWatch) result = 'The two choices had the same recorded outcome.';
+        else result = `Only the ${dynamic.longWatch ? 'dynamic' : 'historical'} policy picked a recorded long watch.`;
+      }
+      $('outcome-summary').textContent = result;
+      $('reveal').textContent = revealed ? 'Hide recorded feedback' : 'Reveal recorded feedback';
+      $('reveal').setAttribute('aria-pressed', `${revealed}`);
+    }
+
+    function currentGroup() {
+      return data.sessions[sessionIndex].decisions[decisionIndex];
+    }
+
+    function render() {
+      const group = currentGroup();
+      $('decision-time').textContent = `${formatDate.format(group.timeMs)} · ${formatTime.format(group.timeMs)} CST (UTC+8)`;
+      $('decision-time').dateTime = new Date(group.timeMs).toISOString();
+      $('decision').selectedIndex = decisionIndex;
+      $('previous').disabled = decisionIndex === 0;
+      $('next').disabled = decisionIndex === data.sessions[sessionIndex].decisions.length - 1;
+      renderHistory(group);
+      renderCandidates(group);
+      renderChoices(group);
+    }
+
+    function selectDecision(index) {
+      decisionIndex = index;
+      revealed = false;
+      render();
+    }
+
+    function selectSession(index) {
+      sessionIndex = index;
+      const session = data.sessions[index];
+      $('decision').replaceChildren(...session.decisions.map((group, i) =>
+        element('option', '', `${i + 1} · ${formatTime.format(group.timeMs)}`)));
+      selectDecision(Math.max(0, session.decisions.findIndex(group => group.timeMs === session.anchorMs)));
+    }
+
+    const metrics = data.metrics;
+    $('test-population').textContent = `${integers.format(metrics.groups)} eligible groups · ${integers.format(metrics.users)} users · ${percent(metrics.coverage, 2)} group coverage`;
+    $('dynamic-rate').textContent = percent(metrics.selected_rate, 2);
+    $('historical-rate').textContent = percent(metrics.baseline_rate, 2);
+    $('gain').textContent = `${metrics.gain >= 0 ? '+' : ''}${(100 * metrics.gain).toFixed(2)} pp`;
+    $('gain-interval').textContent = `95% CI ${(metrics.low * 100).toFixed(2)} to ${(metrics.high * 100).toFixed(2)} pp`;
+    $('session-label').textContent = full ? 'Test session' : 'Test case';
+    $('source-note').textContent = full
+      ? 'Source: saved test picks, prediction scores, and recorded session features. Earlier observations are shown for context. The availability flag indicates which feedback the model could use under the timing rule.'
+      : 'Source: the two published held-out examples and the primary test-policy table. Export the full replay from processed Parquet files for the chronological history.';
+    $('session').replaceChildren(...data.sessions.map((session, i) =>
+      element('option', '', `${full ? 'Session' : 'Case'} ${String.fromCharCode(65 + i)} · User ${session.userId}`)));
+    $('decision-picker').hidden = !full;
+    $('session').addEventListener('change', event => selectSession(event.target.selectedIndex));
+    $('decision').addEventListener('change', event => selectDecision(event.target.selectedIndex));
+    $('previous').addEventListener('click', () => selectDecision(decisionIndex - 1));
+    $('next').addEventListener('click', () => selectDecision(decisionIndex + 1));
+    $('reveal').addEventListener('click', () => {
+      revealed = !revealed;
+      renderCandidates(currentGroup());
+      renderChoices(currentGroup());
+    });
+    selectSession(0);
+  </script>
+</body>
+</html>
